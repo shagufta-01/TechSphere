@@ -14,6 +14,7 @@ import "./App.css";
 import NodeCourse from "./components/NodeCourse";
 import MongoDBCourse from "./components/MongoDBCourse";
 import PythonCourse from "./components/PythonCourse";
+import AICourse from "./components/AICourse";
 function Home() {
   return (
     <>
@@ -40,6 +41,7 @@ function App() {
         <Route path="/courses/nodejs" element={<NodeCourse />} />
         <Route path="/courses/mongodb" element={<MongoDBCourse />} />
         <Route path="/courses/python" element={<PythonCourse />} />
+        <Route path="/courses/ai" element={<AICourse />} />
       </Routes>
 
       <Footer />

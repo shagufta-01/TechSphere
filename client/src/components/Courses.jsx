@@ -45,9 +45,9 @@ const courses = [
     icon: "🤖",
     title: "AI & Machine Learning",
     description: "Explore intelligent systems and machine learning.",
-    topics: "ML • NumPy • Pandas",
+    topics: "Learn AI, Machine Learning, Deep Learning and Generative AI.",
     color: "orange",
-    path: "/courses/machine-learning",
+    path: "/courses/ai",
   },
 ];
 
