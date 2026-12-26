@@ -1,0 +1,371 @@
+.python-page {
+  background: #f5f7fb;
+  color: #172033;
+  min-height: 100vh;
+}
+
+.python-header {
+  background: linear-gradient(135deg, #101b35, #1c3158);
+  color: white;
+  padding: 55px 7%;
+}
+
+.python-back {
+  display: inline-block;
+  color: #ff9b42;
+  text-decoration: none;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.python-label {
+  display: block;
+  color: #ff9b42;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.python-header h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 14px 0;
+}
+
+.python-header p {
+  max-width: 680px;
+  color: #d5deed;
+  line-height: 1.8;
+}
+
+.python-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.python-stats span {
+  border: 1px solid #52627f;
+  padding: 9px 15px;
+  border-radius: 25px;
+  font-size: 13px;
+}
+
+.python-layout {
+  display: grid;
+  grid-template-columns: 285px minmax(0, 1fr);
+  gap: 30px;
+  max-width: 1450px;
+  margin: auto;
+  padding: 35px 5%;
+  align-items: start;
+}
+
+.python-sidebar {
+  background: white;
+  border-radius: 14px;
+  padding: 22px 15px;
+  position: sticky;
+  top: 20px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+}
+
+.python-sidebar h3 {
+  margin: 0 8px 20px;
+  color: #172b4d;
+}
+
+.python-progress {
+  background: #f2f5fa;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.python-progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.python-progress-text strong {
+  color: #f47721;
+}
+
+.python-progress-track {
+  height: 7px;
+  background: #dce3ed;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.python-progress-track div {
+  height: 100%;
+  background: #f47721;
+  transition: width 0.3s;
+}
+
+.python-progress small {
+  color: #69758a;
+}
+
+.python-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.python-sidebar nav a {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  text-decoration: none;
+  color: #4c5870;
+  padding: 11px 9px;
+  font-size: 12px;
+  line-height: 1.5;
+  border-radius: 8px;
+}
+
+.python-sidebar nav a:hover {
+  background: #fff2e8;
+  color: #e66c18;
+}
+
+.python-sidebar nav a span {
+  color: #f47721;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.python-sidebar nav a b {
+  margin-left: auto;
+  color: #16834b;
+}
+
+.python-content {
+  min-width: 0;
+}
+
+.python-intro,
+.python-lesson,
+.python-finish {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
+  scroll-margin-top: 25px;
+}
+
+.python-intro h2,
+.python-lesson h2,
+.python-finish h2 {
+  color: #172b4d;
+  margin-top: 0;
+}
+
+.python-intro p,
+.python-topic p,
+.python-description,
+.python-finish p {
+  color: #596579;
+  line-height: 1.8;
+}
+
+.python-intro img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.python-diagram {
+  background: #f4f6fb;
+  padding: 22px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.python-diagram div {
+  background: #172b4d;
+  color: white;
+  padding: 13px 20px;
+  width: min(100%, 300px);
+  text-align: center;
+  border-radius: 8px;
+}
+
+.python-diagram span {
+  color: #f47721;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.python-lesson {
+  border-top: 4px solid #f47721;
+}
+
+.python-lesson-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #f47721;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.python-done {
+  color: #16834b;
+  letter-spacing: 0;
+}
+
+.python-description {
+  margin-bottom: 25px;
+}
+
+.python-topic {
+  margin: 23px 0;
+}
+
+.python-topic h3,
+.python-lesson > h3 {
+  color: #233858;
+  margin-bottom: 8px;
+}
+
+.python-code,
+.python-output {
+  padding: 20px;
+  border-radius: 10px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: normal;
+  line-height: 1.8;
+  font-size: 13px;
+  margin: 12px 0 25px;
+}
+
+.python-code {
+  background: #101b2d;
+  color: #e9a66e;
+}
+
+.python-output {
+  background: #edf7f0;
+  color: #17653b;
+  border-left: 4px solid #29945a;
+}
+
+.python-interview {
+  background: #fff5ec;
+  border-left: 4px solid #f47721;
+  padding: 17px;
+  border-radius: 8px;
+  margin: 25px 0;
+}
+
+.python-interview strong {
+  color: #d86617;
+}
+
+.python-interview p {
+  color: #39465a;
+  margin-bottom: 0;
+}
+
+.python-complete {
+  background: #f47721;
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.python-complete:hover {
+  background: #dc6717;
+}
+
+.python-complete.completed {
+  background: #16834b;
+}
+
+.python-finish {
+  text-align: center;
+  background: #172b4d;
+  color: white;
+}
+
+.python-finish h2 {
+  color: white;
+}
+
+.python-finish p {
+  color: #d5deed;
+}
+
+.python-finish a {
+  display: inline-block;
+  background: #f47721;
+  color: white;
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .python-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .python-sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .python-sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .python-header {
+    padding: 35px 6%;
+  }
+
+  .python-layout {
+    padding: 20px 4%;
+    gap: 18px;
+  }
+
+  .python-intro,
+  .python-lesson,
+  .python-finish {
+    padding: 20px 16px;
+  }
+
+  .python-sidebar nav {
+    grid-template-columns: 1fr;
+  }
+
+  .python-code,
+  .python-output {
+    font-size: 12px;
+    padding: 14px;
+  }
+}
