@@ -56,9 +56,9 @@ To run this project locally:
 
 4. Start the development server:
 
-   ```bash
+   ````bash
    npm run dev
-   ```
+   `````
 
 5. Open the local URL displayed in your terminal.
 
