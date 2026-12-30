@@ -32,7 +32,7 @@ The platform provides a beginner-friendly learning environment where students ca
 
 The main objective of TechSphere is to make technology education more accessible and organized for students. It aims to provide a structured learning experience and encourage students to develop practical programming and technical skills.
 
-## Getting Started
+### Getting Started
 
 To run this project locally:
 
