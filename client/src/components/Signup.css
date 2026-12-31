@@ -1,0 +1,183 @@
+.ts-signup-page {
+  min-height: 100vh;
+  background: #172b4d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.ts-signup-card {
+  width: 100%;
+  max-width: 490px;
+  background: #fff;
+  padding: 38px 45px;
+  border-radius: 15px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.ts-signup-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.ts-signup-logo {
+  width: 42px;
+  height: 42px;
+  background: #f47721;
+  color: white;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.ts-signup-brand h2 {
+  color: #172b4d;
+  font-size: 23px;
+}
+
+.ts-signup-brand h2 span {
+  color: #f47721;
+}
+
+.ts-signup-heading {
+  margin-bottom: 25px;
+}
+
+.ts-signup-heading span {
+  color: #f47721;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.ts-signup-heading h1 {
+  color: #172b4d;
+  font-size: 30px;
+  margin: 9px 0;
+}
+
+.ts-signup-heading p {
+  color: #7b8492;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ts-signup-field {
+  margin-bottom: 17px;
+}
+
+.ts-signup-field label {
+  display: block;
+  color: #172b4d;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.ts-signup-field input {
+  width: 100%;
+  height: 45px;
+  padding: 0 13px;
+  background: #f8f9fb;
+  border: 1px solid #dce1e8;
+  border-radius: 6px;
+  outline: none;
+  color: #172b4d;
+  font-size: 12px;
+}
+
+.ts-signup-field input:focus {
+  border-color: #f47721;
+  box-shadow: 0 0 0 3px rgba(244, 119, 33, 0.1);
+}
+
+.ts-signup-password {
+  position: relative;
+}
+
+.ts-signup-password input {
+  padding-right: 65px;
+}
+
+.ts-signup-password button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #f47721;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.ts-signup-btn {
+  width: 100%;
+  height: 48px;
+  background: #f47721;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.ts-signup-btn:hover {
+  background: #df6717;
+  transform: translateY(-2px);
+}
+
+.ts-signup-login {
+  text-align: center;
+  margin-top: 23px;
+  font-size: 12px;
+  color: #7b8492;
+}
+
+.ts-signup-login a {
+  color: #f47721;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.ts-signup-footer {
+  text-align: center;
+  border-top: 1px solid #edf0f4;
+  margin-top: 25px;
+  padding-top: 18px;
+  font-size: 10px;
+  color: #9aa2ae;
+}
+
+@media (max-width: 480px) {
+  .ts-signup-card {
+    padding: 30px 22px;
+  }
+
+  .ts-signup-heading h1 {
+    font-size: 26px;
+  }
+}
+.signup-nav-btn {
+  background: #f47721;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.signup-nav-btn:hover {
+  background: #df6717;
+}

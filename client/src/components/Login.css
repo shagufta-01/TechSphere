@@ -1,0 +1,377 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+.ts-login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: #172b4d;
+  font-family: "Poppins", sans-serif;
+}
+
+.ts-login-wrapper {
+  width: 100%;
+  max-width: 1050px;
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* LEFT SECTION */
+
+.ts-login-left {
+  background: #172b4d;
+  padding: 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.ts-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ts-brand-icon {
+  width: 45px;
+  height: 45px;
+  background: #f47721;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  font-size: 26px;
+  font-weight: 800;
+  color: white;
+}
+
+.ts-login-brand h2 {
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.ts-login-intro {
+  margin-top: 30px;
+}
+
+.ts-small-heading {
+  color: #f47721;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.ts-login-intro h1 {
+  font-size: 35px;
+  line-height: 1.4;
+  margin: 20px 0;
+}
+
+.ts-login-intro h1 span {
+  color: #f47721;
+}
+
+.ts-login-intro p {
+  font-size: 14px;
+  color: #d1d9e7;
+  line-height: 1.9;
+}
+
+.ts-login-features {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.ts-login-features div {
+  font-size: 13px;
+  color: #e5eaf2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ts-login-features span {
+  width: 23px;
+  height: 23px;
+  background: #f47721;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ts-left-footer {
+  font-size: 11px;
+  color: #aab8cc;
+}
+
+/* RIGHT SECTION */
+
+.ts-login-right {
+  padding: 55px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #172b4d;
+}
+
+.ts-form-header {
+  margin-bottom: 35px;
+}
+
+.ts-form-tag {
+  color: #f47721;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.ts-form-header h2 {
+  font-size: 34px;
+  margin: 12px 0 8px;
+  font-weight: 700;
+}
+
+.ts-form-header p {
+  color: #7b8492;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* INPUT FIELDS */
+
+.ts-input-group {
+  margin-bottom: 23px;
+}
+
+.ts-input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.ts-input-group input {
+  width: 100%;
+  height: 49px;
+  padding: 0 14px;
+  border: 1px solid #dce1e8;
+  background: #f8f9fb;
+  border-radius: 7px;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  color: #172b4d;
+  transition: 0.3s;
+}
+
+.ts-input-group input:focus {
+  border-color: #f47721;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(244, 119, 33, 0.1);
+}
+
+.ts-input-group input::placeholder {
+  color: #a4aab4;
+}
+
+.ts-password-field {
+  position: relative;
+}
+
+.ts-password-field input {
+  padding-right: 65px;
+}
+
+.ts-show-password {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #f47721;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* FORM OPTIONS */
+
+.ts-form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 5px 0 25px;
+  gap: 10px;
+}
+
+.ts-remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #6d7788;
+  cursor: pointer;
+}
+
+.ts-remember input {
+  accent-color: #f47721;
+}
+
+.ts-form-options a {
+  font-size: 11px;
+  color: #f47721;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* LOGIN BUTTON */
+
+.ts-login-button {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 7px;
+  background: #f47721;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.ts-login-button:hover {
+  background: #df6717;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(244, 119, 33, 0.2);
+}
+
+.ts-login-button span {
+  margin-left: 8px;
+}
+
+/* SIGNUP LINK */
+
+.ts-create-account {
+  text-align: center;
+  margin-top: 27px;
+  color: #7b8492;
+  font-size: 12px;
+}
+
+.ts-create-account a {
+  color: #f47721;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* FOOTER */
+
+.ts-form-footer {
+  border-top: 1px solid #edf0f4;
+  margin-top: 35px;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 10px;
+  color: #9aa2ae;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .ts-login-wrapper {
+    max-width: 500px;
+    grid-template-columns: 1fr;
+  }
+
+  .ts-login-left {
+    padding: 30px;
+    min-height: 310px;
+  }
+
+  .ts-login-intro {
+    margin-top: 35px;
+  }
+
+  .ts-login-intro h1 {
+    font-size: 27px;
+  }
+
+  .ts-left-footer {
+    margin-top: 30px;
+  }
+
+  .ts-login-right {
+    padding: 40px 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ts-login-page {
+    padding: 15px;
+  }
+
+  .ts-login-left {
+    padding: 25px 22px;
+  }
+
+  .ts-login-right {
+    padding: 35px 22px;
+  }
+
+  .ts-form-header h2 {
+    font-size: 29px;
+  }
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-nav-btn {
+  text-decoration: none;
+  color: #172b4d;
+  border: 1px solid #f47721;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.login-nav-btn:hover {
+  background: #f47721;
+  color: #fff;
+}
+
+.mobile-login {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nav-actions {
+    display: none;
+  }
+
+  .mobile-login {
+    display: block;
+    color: #f47721;
+    text-decoration: none;
+    font-weight: 600;
+  }
+}
