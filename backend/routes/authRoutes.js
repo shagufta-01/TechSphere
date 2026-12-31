@@ -1,7 +1,7 @@
 const express = require("express");
-
 const router = express.Router();
 
+// Controllers
 const {
   signup,
   login,
@@ -9,18 +9,19 @@ const {
   getMe,
 } = require("../controllers/authController");
 
+// Middleware
 const authMiddleware = require("../middleware/authMiddleware");
 
-// Signup API
+// Create new account
 router.post("/signup", signup);
 
-// Login API
+// Login user
 router.post("/login", login);
 
-// Logout API
+// Logout user
 router.post("/logout", logout);
 
-// Get logged-in user
+// Get currently logged-in user
 router.get("/me", authMiddleware, getMe);
 
 module.exports = router;

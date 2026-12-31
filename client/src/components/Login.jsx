@@ -1,8 +1,17 @@
 import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "./AuthContext";
 import "./Login.css";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
+
+  const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -18,11 +27,26 @@ const Login = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log("Login details:", formData);
-    alert("Login UI is ready! Backend integration coming soon.");
+    setError("");
+
+    try {
+      setIsSubmitting(true);
+
+      await login({
+        email: formData.email.trim(),
+        password: formData.password,
+      });
+
+      // Login successful
+      navigate("/");
+    } catch (err) {
+      setError(err.message || "Login failed. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -131,17 +155,33 @@ const Login = () => {
                 Remember me
               </label>
 
-              <a href="/forgot-password">Forgot Password?</a>
+              <Link to="/forgot-password">Forgot Password?</Link>
             </div>
 
-            <button type="submit" className="ts-login-button">
-              Sign In <span>→</span>
+            {error && (
+              <p className="auth-error" role="alert">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="ts-login-button"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                "Signing In..."
+              ) : (
+                <>
+                  Sign In <span>→</span>
+                </>
+              )}
             </button>
           </form>
 
           <div className="ts-create-account">
             Don't have an account?
-            <a href="/signup"> Create Account</a>
+            <Link to="/signup"> Create Account</Link>
           </div>
 
           <div className="ts-form-footer">
