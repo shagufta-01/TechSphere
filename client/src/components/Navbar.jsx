@@ -1,63 +1,75 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "./AuthContext";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      setMenuOpen(false);
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.error("Logout failed:", error.message);
+      alert(error.message || "Unable to logout. Please try again.");
+    }
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
   return (
     <nav className="navbar">
-      <a href="#home" className="logo">
+      <Link to="/" className="logo">
         Tech<span>Sphere</span>
         <b>.</b>
-      </a>
+      </Link>
 
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
         {menuOpen ? "✕" : "☰"}
       </button>
 
       <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-        <a href="#home" onClick={() => setMenuOpen(false)}>
+        <Link to="/" onClick={closeMenu}>
           Home
-        </a>
+        </Link>
 
-        <a href="#courses" onClick={() => setMenuOpen(false)}>
+        <a href="/#courses" onClick={closeMenu}>
           Courses
         </a>
 
-        <a href="#about" onClick={() => setMenuOpen(false)}>
+        <a href="/#about" onClick={closeMenu}>
           About
         </a>
 
-        <a href="#projects" onClick={() => setMenuOpen(false)}>
+        <a href="/#projects" onClick={closeMenu}>
           Portfolio
         </a>
 
-        <a href="#contact" onClick={() => setMenuOpen(false)}>
+        <a href="/#contact" onClick={closeMenu}>
           Contact
         </a>
 
-        {/* Login Link */}
-        <Link
-          to="/login"
-          className="mobile-login"
-          onClick={() => setMenuOpen(false)}
-        >
-          Login
-        </Link>
+        <button className="mobile-login" onClick={handleLogout}>
+          Logout
+        </button>
       </div>
 
       <div className="nav-actions">
-        <Link to="/login" className="login-nav-btn">
-          Login
-        </Link>
+        {user && <span className="nav-user">Hi, {user.name}</span>}
 
-        <Link to="/signup" className="signup-nav-btn">
-          Sign Up
-        </Link>
+        <button className="login-nav-btn" onClick={handleLogout}>
+          Logout
+        </button>
 
-        <a href="#courses" className="nav-btn">
+        <Link to="/#courses" className="nav-btn">
           Explore Courses ↗
-        </a>
+        </Link>
       </div>
     </nav>
   );

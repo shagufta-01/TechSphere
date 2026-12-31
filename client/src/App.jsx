@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -9,14 +9,20 @@ import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Signup from "./components/Signup";
 import Footer from "./components/Footer";
+
 import WebDevelopment from "./components/WebDevelopment";
 import ReactCourse from "./components/ReactCourse";
-import "./App.css";
 import NodeCourse from "./components/NodeCourse";
 import MongoDBCourse from "./components/MongoDBCourse";
 import PythonCourse from "./components/PythonCourse";
-import Login from "./components/Login";
 import AICourse from "./components/AICourse";
+
+import Login from "./components/Login";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+import "./App.css";
+
+// Home Page
 function Home() {
   return (
     <>
@@ -30,25 +36,47 @@ function Home() {
   );
 }
 
+// Protected Website Layout
+function MainLayout() {
+  return (
+    <>
+      <Navbar />
+      <Outlet />
+      <Footer />
+    </>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-
       <Routes>
-        <Route path="/" element={<Home />} />
+        {/* Public Routes */}
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/courses/web-development" element={<WebDevelopment />} />
-        <Route path="/courses/react" element={<ReactCourse />} />
-        <Route path="/courses/nodejs" element={<NodeCourse />} />
-        <Route path="/courses/mongodb" element={<MongoDBCourse />} />
-        <Route path="/courses/python" element={<PythonCourse />} />
-        <Route path="/courses/ai" element={<AICourse />} />
-        <Route path="/courses/ai" element={<AICourse />} />
-      </Routes>
 
-      <Footer />
+        {/* Protected Routes */}
+        <Route element={<ProtectedRoute />}>
+          <Route element={<MainLayout />}>
+            <Route path="/" element={<Home />} />
+
+            <Route
+              path="/courses/web-development"
+              element={<WebDevelopment />}
+            />
+
+            <Route path="/courses/react" element={<ReactCourse />} />
+
+            <Route path="/courses/nodejs" element={<NodeCourse />} />
+
+            <Route path="/courses/mongodb" element={<MongoDBCourse />} />
+
+            <Route path="/courses/python" element={<PythonCourse />} />
+
+            <Route path="/courses/ai" element={<AICourse />} />
+          </Route>
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }

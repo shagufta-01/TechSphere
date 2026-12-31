@@ -1,0 +1,38 @@
+.nav-user {
+  color: #172b4d;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.login-nav-btn {
+  background: transparent;
+  border: 1px solid #172b4d;
+  color: #172b4d;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.login-nav-btn:hover {
+  background: #172b4d;
+  color: #fff;
+}
+
+.mobile-login {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nav-actions .nav-user,
+  .nav-actions .login-nav-btn {
+    display: none;
+  }
+
+  .mobile-login {
+    display: block;
+    cursor: pointer;
+  }
+}
