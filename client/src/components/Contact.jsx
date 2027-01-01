@@ -1,6 +1,66 @@
+import { useState } from "react";
 import "./Contact.css";
 
+const API_URL = "https://backendtechsphere-4zkq.onrender.com/api/enquiries";
+
 function Contact() {
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState({
+    type: "",
+    message: "",
+  });
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    setLoading(true);
+    setStatus({ type: "", message: "" });
+
+    const formData = new FormData(event.currentTarget);
+
+    const enquiryData = {
+      fullName: formData.get("Full Name")?.trim(),
+      email: formData.get("Email")?.trim(),
+      mobileNumber: formData.get("Mobile Number")?.trim(),
+      interestedCourse: formData.get("Interested Course"),
+      currentEducation: formData.get("Current Education"),
+      message: formData.get("Message")?.trim(),
+    };
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(enquiryData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to submit enquiry.");
+      }
+
+      setStatus({
+        type: "success",
+        message:
+          data.message || "Your enquiry has been submitted successfully!",
+      });
+
+      event.currentTarget.reset();
+    } catch (error) {
+      console.error("Enquiry submission failed:", error);
+
+      setStatus({
+        type: "error",
+        message: error.message || "Something went wrong. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <section className="contact-section" id="contact">
       <div className="contact-container">
@@ -19,7 +79,7 @@ function Contact() {
             <span>📧</span>
             <div>
               <h4>Email</h4>
-              <p>your-email@example.com</p>
+              <p>shaguftafatima444@gmail.com</p>
             </div>
           </div>
 
@@ -36,19 +96,14 @@ function Contact() {
           <h3>Send Your Enquiry</h3>
           <p>Fill in the details below. I'll contact you soon.</p>
 
-          <form
-            action="https://formsubmit.co/YOUR_EMAIL@example.com"
-            method="POST"
-          >
-            <input type="hidden" name="_subject" value="New Course Enquiry!" />
-            <input type="hidden" name="_template" value="table" />
-
+          <form onSubmit={handleSubmit}>
             <div className="contact-input-group">
               <label>Full Name *</label>
               <input
                 type="text"
                 name="Full Name"
                 placeholder="Enter your full name"
+                maxLength="100"
                 required
               />
             </div>
@@ -71,6 +126,7 @@ function Contact() {
                 placeholder="Enter your mobile number"
                 pattern="[0-9]{10}"
                 maxLength="10"
+                minLength="10"
                 required
               />
             </div>
@@ -115,12 +171,29 @@ function Contact() {
               <textarea
                 name="Message"
                 rows="4"
+                maxLength="2000"
                 placeholder="Tell me what you want to learn..."
               />
             </div>
 
-            <button type="submit" className="contact-submit-btn">
-              Submit Enquiry →
+            {status.message && (
+              <p
+                role="status"
+                style={{
+                  color: status.type === "success" ? "green" : "red",
+                  marginBottom: "15px",
+                }}
+              >
+                {status.message}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="contact-submit-btn"
+              disabled={loading}
+            >
+              {loading ? "Submitting..." : "Submit Enquiry →"}
             </button>
 
             <small className="contact-privacy">

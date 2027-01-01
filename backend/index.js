@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const dotenv = require("dotenv");
+const enquiryRoutes = require("./routes/enquiryRoutes");
 
 dotenv.config();
 
@@ -39,7 +40,7 @@ app.get("/", (req, res) => {
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
-
+app.use("/api/enquiries", enquiryRoutes);
 // Start server after MongoDB connection
 const startServer = async () => {
   try {
