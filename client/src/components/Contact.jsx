@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./Contact.css";
 
 const API_URL = "https://backendtechsphere-4zkq.onrender.com/api/enquiries";
 
 function Contact() {
+  const formRef = useRef(null);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState({
     type: "",
@@ -38,8 +39,9 @@ function Contact() {
 
       const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.message || "Unable to submit enquiry.");
+      if (response.ok) {
+        alert("Your enquiry has been submitted successfully!");
+        formRef.current?.reset();
       }
 
       setStatus({
@@ -96,7 +98,7 @@ function Contact() {
           <h3>Send Your Enquiry</h3>
           <p>Fill in the details below. I'll contact you soon.</p>
 
-          <form onSubmit={handleSubmit}>
+          <form ref={formRef} onSubmit={handleSubmit}>
             <div className="contact-input-group">
               <label>Full Name *</label>
               <input
