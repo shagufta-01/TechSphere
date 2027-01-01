@@ -23,6 +23,29 @@ const projects = [
       "A web application that converts long URLs into shorter links.",
     tech: "Node.js • Express • MongoDB",
   },
+  {
+    number: "04",
+    title: "Offline-Chatting-App",
+    type: "Full Stack Application",
+    description:
+      "A chat application that works offline and syncs messages when online.",
+    tech: "React • Node.js • MongoDB",
+  },
+  {
+    number: "05",
+    title: "Expense-Tracer Public",
+    type: "Full Stack Application",
+    description: "A web application to track and manage personal expenses.",
+    tech: "React • Node.js • MongoDB",
+  },
+  {
+    number: "06",
+    title: "TechSphere Public",
+    type: "Full Stack Application",
+    description:
+      "A portfolio website showcasing projects and providing contact functionality.",
+    tech: "React • Node.js • MongoDB",
+  },
 ];
 
 function Projects() {

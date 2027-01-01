@@ -3,7 +3,7 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const dotenv = require("dotenv");
 const enquiryRoutes = require("./routes/enquiryRoutes");
-
+const adminRoutes = require("./routes/adminRoutes");
 dotenv.config();
 
 const connectDB = require("./config/db");
@@ -41,6 +41,7 @@ app.get("/", (req, res) => {
 // Authentication routes
 app.use("/api/auth", authRoutes);
 app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/admin", adminRoutes);
 // Start server after MongoDB connection
 const startServer = async () => {
   try {

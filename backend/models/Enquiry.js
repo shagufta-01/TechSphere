@@ -35,6 +35,11 @@ const enquirySchema = new mongoose.Schema(
       trim: true,
       maxlength: 2000,
     },
+    status: {
+      type: String,
+      enum: ["New", "Contacted", "Enrolled"],
+      default: "New",
+    },
   },
   { timestamps: true },
 );
