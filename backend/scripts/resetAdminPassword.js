@@ -1,6 +1,5 @@
 const dotenv = require("dotenv");
 const mongoose = require("mongoose");
-const bcrypt = require("bcryptjs");
 
 dotenv.config();
 
@@ -15,7 +14,7 @@ const resetAdminPassword = async () => {
     const password = process.env.ADMIN_PASSWORD;
 
     if (!email || !password) {
-      throw new Error("ADMIN_EMAIL or ADMIN_PASSWORD missing.");
+      throw new Error("ADMIN_EMAIL or ADMIN_PASSWORD is missing.");
     }
 
     if (password.length < 8) {
@@ -28,18 +27,17 @@ const resetAdminPassword = async () => {
       throw new Error("Admin account not found.");
     }
 
-    // Direct update: password ko bcrypt se hash karo
-    const salt = await bcrypt.genSalt(12);
-    admin.password = await bcrypt.hash(password, salt);
+    // Model's pre-save hook will hash this password once.
+    admin.password = password;
 
     await admin.save();
 
     console.log("Admin password reset successfully!");
   } catch (error) {
     console.error("Password reset failed:", error.message);
+    process.exitCode = 1;
   } finally {
     await mongoose.disconnect();
-    process.exit();
   }
 };
 
