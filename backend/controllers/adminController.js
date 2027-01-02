@@ -13,6 +13,7 @@ const cookieOptions = {
   path: "/",
 };
 
+// ADMIN LOGIN
 const loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -24,11 +25,20 @@ const loginAdmin = async (req, res) => {
       });
     }
 
+    const normalizedEmail = email.trim().toLowerCase();
+
     const admin = await Admin.findOne({
-      email: email.trim().toLowerCase(),
+      email: normalizedEmail,
+    });
+
+    // Temporary debugging logs
+    console.log("ADMIN LOGIN CHECK:", {
+      adminFound: Boolean(admin),
     });
 
     if (!admin) {
+      console.log("ADMIN RESULT: Admin account not found");
+
       return res.status(401).json({
         success: false,
         message: "Invalid email or password.",
@@ -37,10 +47,23 @@ const loginAdmin = async (req, res) => {
 
     const isMatch = await admin.comparePassword(password);
 
+    console.log("ADMIN PASSWORD MATCH:", isMatch);
+
     if (!isMatch) {
+      console.log("ADMIN RESULT: Password does not match");
+
       return res.status(401).json({
         success: false,
         message: "Invalid email or password.",
+      });
+    }
+
+    if (!process.env.ADMIN_JWT_SECRET) {
+      console.error("ADMIN_JWT_SECRET is missing");
+
+      return res.status(500).json({
+        success: false,
+        message: "Admin authentication configuration error.",
       });
     }
 
@@ -77,6 +100,7 @@ const loginAdmin = async (req, res) => {
   }
 };
 
+// ADMIN LOGOUT
 const logoutAdmin = (req, res) => {
   res.clearCookie("adminToken", cookieOptions);
 
@@ -86,6 +110,7 @@ const logoutAdmin = (req, res) => {
   });
 };
 
+// GET LOGGED-IN ADMIN
 const getAdminMe = (req, res) => {
   return res.status(200).json({
     success: true,
@@ -93,10 +118,12 @@ const getAdminMe = (req, res) => {
   });
 };
 
-// Get all enquiries
+// GET ALL ENQUIRIES
 const getAllEnquiries = async (req, res) => {
   try {
-    const enquiries = await Enquiry.find().sort({ createdAt: -1 });
+    const enquiries = await Enquiry.find().sort({
+      createdAt: -1,
+    });
 
     return res.status(200).json({
       success: true,
@@ -113,7 +140,7 @@ const getAllEnquiries = async (req, res) => {
   }
 };
 
-// Update enquiry status
+// UPDATE ENQUIRY STATUS
 const updateEnquiryStatus = async (req, res) => {
   try {
     const { id } = req.params;
@@ -138,7 +165,10 @@ const updateEnquiryStatus = async (req, res) => {
     const enquiry = await Enquiry.findByIdAndUpdate(
       id,
       { status },
-      { new: true, runValidators: true },
+      {
+        new: true,
+        runValidators: true,
+      },
     );
 
     if (!enquiry) {
@@ -163,7 +193,7 @@ const updateEnquiryStatus = async (req, res) => {
   }
 };
 
-// Delete enquiry
+// DELETE ENQUIRY
 const deleteEnquiry = async (req, res) => {
   try {
     const { id } = req.params;
