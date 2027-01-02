@@ -20,9 +20,12 @@ import AICourse from "./components/AICourse";
 import Login from "./components/Login";
 import ProtectedRoute from "./components/ProtectedRoute";
 
+// Admin components
+import AdminLogin from "./components/admin/AdminLogin";
+import AdminDashboard from "./components/admin/AdminDashboard";
+
 import "./App.css";
 
-// Home Page
 function Home() {
   return (
     <>
@@ -36,7 +39,6 @@ function Home() {
   );
 }
 
-// Protected Website Layout
 function MainLayout() {
   return (
     <>
@@ -51,11 +53,17 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Public Routes */}
+        {/* Student public routes */}
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
 
-        {/* Protected Routes */}
+        {/* Admin public login */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+
+        {/* Admin dashboard - authentication checked by AdminDashboard */}
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+
+        {/* Student protected routes */}
         <Route element={<ProtectedRoute />}>
           <Route element={<MainLayout />}>
             <Route path="/" element={<Home />} />
@@ -66,13 +74,9 @@ function App() {
             />
 
             <Route path="/courses/react" element={<ReactCourse />} />
-
             <Route path="/courses/nodejs" element={<NodeCourse />} />
-
             <Route path="/courses/mongodb" element={<MongoDBCourse />} />
-
             <Route path="/courses/python" element={<PythonCourse />} />
-
             <Route path="/courses/ai" element={<AICourse />} />
           </Route>
         </Route>
